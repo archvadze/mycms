@@ -15,10 +15,12 @@ class RegisteredUserController extends Controller
 {
     public function create()
     {
+        abort(403, 'Registration is temporarily unavailable.');
         return view('auth.register');
     }
     public function store(Request $request): RedirectResponse
 {
+        abort(403, 'Registration is temporarily unavailable.');
     $request->validate([
         'name'     => ['required', 'string', 'max:255'],
         'email'    => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],

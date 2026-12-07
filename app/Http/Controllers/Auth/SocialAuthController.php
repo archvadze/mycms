@@ -214,6 +214,14 @@ class SocialAuthController extends Controller
             );
         }
 
+        // SEC-02: Emergency lockdown.
+        // Existing Google accounts may still sign in.
+        // New accounts cannot be created.
+        return redirect()->route('login')->with(
+            'error',
+            'New account registration is temporarily unavailable.'
+        );
+
         $name = trim((string) (
             $socialUser->getName()
             ?: $socialUser->getNickname()
